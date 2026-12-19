@@ -42,7 +42,7 @@
             app:cardElevation="0dp"
             app:strokeColor="@color/card_stroke"
             app:strokeWidth="1dp"
-            android:layout_marginBottom="10dp">
+            android:layout_marginBottom="12dp">
 
             <ImageView
                 android:id="@+id/imagePreview"
@@ -53,23 +53,46 @@
                 android:contentDescription="Selected item image"/>
         </com.google.android.material.card.MaterialCardView>
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/chooseImageButton"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        <!-- Gallery & Camera buttons side by side -->
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:text="📷  Choose Photo from Gallery"
-            android:textColor="@color/primary_blue"
-            app:strokeColor="@color/primary_blue"
-            app:cornerRadius="24dp"
-            android:textAllCaps="false"
-            android:layout_marginBottom="16dp"/>
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:baselineAligned="false"
+            android:layout_marginBottom="18dp">
 
-        <!-- Input Fields -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/chooseImageButton"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="🖼  Gallery"
+                android:textColor="@color/primary_blue"
+                app:strokeColor="@color/primary_blue"
+                app:cornerRadius="24dp"
+                android:textAllCaps="false"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/takeCameraBtn"
+                style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="📷  Camera"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="@color/primary_blue"
+                app:cornerRadius="24dp"
+                android:textAllCaps="false"/>
+        </LinearLayout>
+
+        <!-- Input Fields with clear visible background and text -->
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:boxBackgroundMode="outline"
+            app:boxBackgroundColor="@color/card_bg"
             app:boxCornerRadiusTopStart="12dp"
             app:boxCornerRadiusTopEnd="12dp"
             app:boxCornerRadiusBottomStart="12dp"
@@ -79,6 +102,7 @@
                 android:id="@+id/titleInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:textColor="@color/text_primary"
                 android:inputType="textCapSentences"/>
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -86,6 +110,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:boxBackgroundMode="outline"
+            app:boxBackgroundColor="@color/card_bg"
             app:boxCornerRadiusTopStart="12dp"
             app:boxCornerRadiusTopEnd="12dp"
             app:boxCornerRadiusBottomStart="12dp"
@@ -96,6 +121,7 @@
                 android:id="@+id/typeInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:textColor="@color/text_primary"
                 android:inputType="none"/>
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -103,6 +129,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:boxBackgroundMode="outline"
+            app:boxBackgroundColor="@color/card_bg"
             app:boxCornerRadiusTopStart="12dp"
             app:boxCornerRadiusTopEnd="12dp"
             app:boxCornerRadiusBottomStart="12dp"
@@ -113,6 +140,7 @@
                 android:id="@+id/categoryInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:textColor="@color/text_primary"
                 android:inputType="none"/>
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -120,6 +148,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:boxBackgroundMode="outline"
+            app:boxBackgroundColor="@color/card_bg"
             app:boxCornerRadiusTopStart="12dp"
             app:boxCornerRadiusTopEnd="12dp"
             app:boxCornerRadiusBottomStart="12dp"
@@ -130,6 +159,7 @@
                 android:id="@+id/descriptionInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:textColor="@color/text_primary"
                 android:minLines="3"
                 android:gravity="top"
                 android:inputType="textCapSentences|textMultiLine"/>
@@ -139,6 +169,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:boxBackgroundMode="outline"
+            app:boxBackgroundColor="@color/card_bg"
             app:boxCornerRadiusTopStart="12dp"
             app:boxCornerRadiusTopEnd="12dp"
             app:boxCornerRadiusBottomStart="12dp"
@@ -149,6 +180,7 @@
                 android:id="@+id/locationInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:textColor="@color/text_primary"
                 android:inputType="textCapSentences"/>
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -156,6 +188,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:boxBackgroundMode="outline"
+            app:boxBackgroundColor="@color/card_bg"
             app:boxCornerRadiusTopStart="12dp"
             app:boxCornerRadiusTopEnd="12dp"
             app:boxCornerRadiusBottomStart="12dp"
@@ -166,6 +199,7 @@
                 android:id="@+id/dateInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:textColor="@color/text_primary"
                 android:inputType="text"/>
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -173,6 +207,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:boxBackgroundMode="outline"
+            app:boxBackgroundColor="@color/card_bg"
             app:boxCornerRadiusTopStart="12dp"
             app:boxCornerRadiusTopEnd="12dp"
             app:boxCornerRadiusBottomStart="12dp"
@@ -183,6 +218,7 @@
                 android:id="@+id/contactInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:textColor="@color/text_primary"
                 android:inputType="phone"/>
         </com.google.android.material.textfield.TextInputLayout>
 

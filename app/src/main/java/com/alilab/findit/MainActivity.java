@@ -6,13 +6,13 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.button.MaterialButton;
-import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 import com.alilab.findit.adapter.ItemAdapter;
 import com.alilab.findit.data.DatabaseHelper;
@@ -20,7 +20,7 @@ import com.alilab.findit.data.DatabaseHelper;
 public class MainActivity extends AppCompatActivity {
     private DatabaseHelper database;
     private ItemAdapter adapter;
-    private TextInputEditText searchInput;
+    private EditText searchInput;
     private TextView emptyText;
     private MaterialButton filterAllButton, filterLostButton, filterFoundButton;
     private MaterialAutoCompleteTextView categoryDropdown, sortDropdown;
@@ -55,13 +55,13 @@ public class MainActivity extends AppCompatActivity {
             loadItems();
         });
 
-        findViewById(R.id.navFavButton).setOnClickListener(v ->
+        findViewById(R.id.navFavTab).setOnClickListener(v ->
                 startActivity(new Intent(this, FavoritesActivity.class)));
 
-        findViewById(R.id.navMyPostsButton).setOnClickListener(v ->
+        findViewById(R.id.navMyPostsTab).setOnClickListener(v ->
                 startActivity(new Intent(this, MyPostsActivity.class)));
 
-        findViewById(R.id.navRecentButton).setOnClickListener(v ->
+        findViewById(R.id.navRecentTab).setOnClickListener(v ->
                 startActivity(new Intent(this, RecentlyViewedActivity.class)));
 
         RecyclerView recycler = findViewById(R.id.itemsRecyclerView);

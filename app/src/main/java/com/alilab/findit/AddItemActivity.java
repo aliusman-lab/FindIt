@@ -1,8 +1,10 @@
 package com.alilab.findit;
 
 import android.content.Intent;
+import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Bundle;
+import android.provider.MediaStore;
 import android.text.format.DateFormat;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -15,14 +17,16 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 import com.alilab.findit.data.DatabaseHelper;
 import com.alilab.findit.model.Item;
+import java.io.File;
+import java.io.FileOutputStream;
 
 public class AddItemActivity extends AppCompatActivity {
     private static final int PICK_IMAGE = 101;
+    private static final int TAKE_CAMERA = 102;
     private TextInputEditText titleInput, descriptionInput, locationInput, dateInput, contactInput;
     private MaterialAutoCompleteTextView typeInput, categoryInput;
     private ImageView preview;
     private TextView screenTitleText;
-    private MaterialButton saveButton;
     private Uri selectedImage;
     private int editItemId = -1;
     private String existingImageUri = "";
@@ -39,7 +43,7 @@ public class AddItemActivity extends AppCompatActivity {
         categoryInput = findViewById(R.id.categoryInput);
         preview = findViewById(R.id.imagePreview);
         screenTitleText = findViewById(R.id.screenTitleText);
-        saveButton = findViewById(R.id.saveItemButton);
+        MaterialButton saveButton = findViewById(R.id.saveItemButton);
 
         typeInput.setSimpleItems(new String[]{"Lost", "Found"});
         typeInput.setText("Lost", false);
@@ -57,6 +61,7 @@ public class AddItemActivity extends AppCompatActivity {
         }
 
         findViewById(R.id.chooseImageButton).setOnClickListener(v -> chooseImage());
+        findViewById(R.id.takeCameraBtn).setOnClickListener(v -> takeCameraPhoto());
         saveButton.setOnClickListener(v -> saveItem());
         findViewById(R.id.backButton).setOnClickListener(v -> finish());
     }
@@ -87,15 +92,36 @@ public class AddItemActivity extends AppCompatActivity {
         startActivityForResult(intent, PICK_IMAGE);
     }
 
+    private void takeCameraPhoto() {
+        Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+        startActivityForResult(intent, TAKE_CAMERA);
+    }
+
     @Override protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == PICK_IMAGE && resultCode == RESULT_OK && data != null && data.getData() != null) {
-            selectedImage = data.getData();
-            try {
-                getContentResolver().takePersistableUriPermission(selectedImage,
-                        Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            } catch (SecurityException ignored) { }
-            preview.setImageURI(selectedImage);
+        if (resultCode == RESULT_OK) {
+            if (requestCode == PICK_IMAGE && data != null && data.getData() != null) {
+                selectedImage = data.getData();
+                try {
+                    getContentResolver().takePersistableUriPermission(selectedImage,
+                            Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                } catch (SecurityException ignored) { }
+                preview.setImageURI(selectedImage);
+            } else if (requestCode == TAKE_CAMERA && data != null && data.getExtras() != null) {
+                Bitmap bitmap = (Bitmap) data.getExtras().get("data");
+                if (bitmap != null) {
+                    try {
+                        File file = new File(getCacheDir(), "camera_photo_" + System.currentTimeMillis() + ".jpg");
+                        FileOutputStream fos = new FileOutputStream(file);
+                        bitmap.compress(Bitmap.CompressFormat.JPEG, 90, fos);
+                        fos.close();
+                        selectedImage = Uri.fromFile(file);
+                        preview.setImageBitmap(bitmap);
+                    } catch (Exception e) {
+                        Toast.makeText(this, "Failed to capture camera photo.", Toast.LENGTH_SHORT).show();
+                    }
+                }
+            }
         }
     }
 
