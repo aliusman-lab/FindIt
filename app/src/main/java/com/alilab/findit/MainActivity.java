@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 import com.alilab.findit.adapter.ItemAdapter;
 import com.alilab.findit.data.DatabaseHelper;
 
@@ -22,7 +23,10 @@ public class MainActivity extends AppCompatActivity {
     private TextInputEditText searchInput;
     private TextView emptyText;
     private MaterialButton filterAllButton, filterLostButton, filterFoundButton;
+    private MaterialAutoCompleteTextView categoryDropdown, sortDropdown;
     private String currentFilter = "All";
+    private String currentCategory = "All Categories";
+    private String currentSort = "Newest First";
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -34,6 +38,31 @@ public class MainActivity extends AppCompatActivity {
         filterAllButton = findViewById(R.id.filterAll);
         filterLostButton = findViewById(R.id.filterLost);
         filterFoundButton = findViewById(R.id.filterFound);
+        categoryDropdown = findViewById(R.id.categoryFilterDropdown);
+        sortDropdown = findViewById(R.id.sortDropdown);
+
+        categoryDropdown.setSimpleItems(new String[]{"All Categories", "Electronics", "Books", "Accessories", "Documents", "Bags", "Others"});
+        categoryDropdown.setText("All Categories", false);
+        categoryDropdown.setOnItemClickListener((parent, view, position, id) -> {
+            currentCategory = parent.getItemAtPosition(position).toString();
+            loadItems();
+        });
+
+        sortDropdown.setSimpleItems(new String[]{"Newest First", "Oldest First"});
+        sortDropdown.setText("Newest First", false);
+        sortDropdown.setOnItemClickListener((parent, view, position, id) -> {
+            currentSort = parent.getItemAtPosition(position).toString();
+            loadItems();
+        });
+
+        findViewById(R.id.navFavButton).setOnClickListener(v ->
+                startActivity(new Intent(this, FavoritesActivity.class)));
+
+        findViewById(R.id.navMyPostsButton).setOnClickListener(v ->
+                startActivity(new Intent(this, MyPostsActivity.class)));
+
+        findViewById(R.id.navRecentButton).setOnClickListener(v ->
+                startActivity(new Intent(this, RecentlyViewedActivity.class)));
 
         RecyclerView recycler = findViewById(R.id.itemsRecyclerView);
         recycler.setLayoutManager(new LinearLayoutManager(this));
@@ -41,6 +70,9 @@ public class MainActivity extends AppCompatActivity {
             Intent intent = new Intent(this, ItemDetailsActivity.class);
             intent.putExtra("item_id", item.id);
             startActivity(intent);
+        }, item -> {
+            database.toggleFavorite(item.id);
+            loadItems();
         });
         recycler.setAdapter(adapter);
 
@@ -85,7 +117,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void loadItems() {
         String query = searchInput.getText() == null ? "" : searchInput.getText().toString();
-        adapter.setItems(database.getItems(currentFilter, query));
+        adapter.setItems(database.getItems(currentFilter, currentCategory, query, currentSort));
         emptyText.setVisibility(adapter.getItemCount() == 0 ? View.VISIBLE : View.GONE);
     }
 

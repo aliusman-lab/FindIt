@@ -5,20 +5,27 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.text.format.DateFormat;
 import android.widget.ImageView;
+import android.widget.TextView;
 import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import com.bumptech.glide.Glide;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 import com.alilab.findit.data.DatabaseHelper;
+import com.alilab.findit.model.Item;
 
 public class AddItemActivity extends AppCompatActivity {
     private static final int PICK_IMAGE = 101;
     private TextInputEditText titleInput, descriptionInput, locationInput, dateInput, contactInput;
-    private MaterialAutoCompleteTextView typeInput;
+    private MaterialAutoCompleteTextView typeInput, categoryInput;
     private ImageView preview;
+    private TextView screenTitleText;
+    private MaterialButton saveButton;
     private Uri selectedImage;
+    private int editItemId = -1;
+    private String existingImageUri = "";
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -29,15 +36,47 @@ public class AddItemActivity extends AppCompatActivity {
         dateInput = findViewById(R.id.dateInput);
         contactInput = findViewById(R.id.contactInput);
         typeInput = findViewById(R.id.typeInput);
+        categoryInput = findViewById(R.id.categoryInput);
         preview = findViewById(R.id.imagePreview);
+        screenTitleText = findViewById(R.id.screenTitleText);
+        saveButton = findViewById(R.id.saveItemButton);
 
         typeInput.setSimpleItems(new String[]{"Lost", "Found"});
         typeInput.setText("Lost", false);
+
+        categoryInput.setSimpleItems(new String[]{"Electronics", "Books", "Accessories", "Documents", "Bags", "Others"});
+        categoryInput.setText("Electronics", false);
+
         dateInput.setText(DateFormat.format("dd MMM yyyy", System.currentTimeMillis()));
 
+        editItemId = getIntent().getIntExtra("edit_item_id", -1);
+        if (editItemId != -1) {
+            screenTitleText.setText("Edit Post");
+            saveButton.setText("Update Post");
+            loadItemData(editItemId);
+        }
+
         findViewById(R.id.chooseImageButton).setOnClickListener(v -> chooseImage());
-        findViewById(R.id.saveItemButton).setOnClickListener(v -> saveItem());
+        saveButton.setOnClickListener(v -> saveItem());
         findViewById(R.id.backButton).setOnClickListener(v -> finish());
+    }
+
+    private void loadItemData(int id) {
+        Item item = new DatabaseHelper(this).getItem(id);
+        if (item != null) {
+            titleInput.setText(item.title);
+            typeInput.setText(item.type, false);
+            categoryInput.setText(item.category, false);
+            descriptionInput.setText(item.description);
+            locationInput.setText(item.location);
+            dateInput.setText(item.date);
+            contactInput.setText(item.contact);
+            existingImageUri = item.imageUri;
+            if (item.imageUri != null && !item.imageUri.isEmpty()) {
+                selectedImage = Uri.parse(item.imageUri);
+                Glide.with(this).load(selectedImage).placeholder(R.drawable.image_placeholder).into(preview);
+            }
+        }
     }
 
     private void chooseImage() {
@@ -68,16 +107,35 @@ public class AddItemActivity extends AppCompatActivity {
         String title = value(titleInput);
         String location = value(locationInput);
         String contact = value(contactInput);
-        if (title.isEmpty() || location.isEmpty() || contact.isEmpty() || typeInput.getText().toString().trim().isEmpty()) {
-            Toast.makeText(this, "Please fill title, type, location and contact.", Toast.LENGTH_LONG).show();
+        String type = typeInput.getText().toString().trim();
+        String category = categoryInput.getText().toString().trim();
+
+        if (title.isEmpty() || location.isEmpty() || contact.isEmpty() || type.isEmpty() || category.isEmpty()) {
+            Toast.makeText(this, "Please fill title, type, category, location and contact.", Toast.LENGTH_LONG).show();
             return;
         }
-        String image = selectedImage == null ? "" : selectedImage.toString();
-        long result = new DatabaseHelper(this).insertItem(title, typeInput.getText().toString(),
-                value(descriptionInput), location, value(dateInput), contact, image);
-        if (result != -1) {
-            Toast.makeText(this, "Item posted successfully!", Toast.LENGTH_SHORT).show();
-            finish();
-        } else Toast.makeText(this, "Could not save item. Please try again.", Toast.LENGTH_SHORT).show();
+
+        String image = selectedImage != null ? selectedImage.toString() : existingImageUri;
+        DatabaseHelper db = new DatabaseHelper(this);
+
+        if (editItemId != -1) {
+            int rows = db.updateItem(editItemId, title, type, category, value(descriptionInput),
+                    location, value(dateInput), contact, image);
+            if (rows > 0) {
+                Toast.makeText(this, "Post updated successfully!", Toast.LENGTH_SHORT).show();
+                finish();
+            } else {
+                Toast.makeText(this, "Could not update post. Please try again.", Toast.LENGTH_SHORT).show();
+            }
+        } else {
+            long result = db.insertItem(title, type, category, value(descriptionInput),
+                    location, value(dateInput), contact, image, true);
+            if (result != -1) {
+                Toast.makeText(this, "Item posted successfully!", Toast.LENGTH_SHORT).show();
+                finish();
+            } else {
+                Toast.makeText(this, "Could not save item. Please try again.", Toast.LENGTH_SHORT).show();
+            }
+        }
     }
 }
