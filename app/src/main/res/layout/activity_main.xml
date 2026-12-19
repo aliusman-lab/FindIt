@@ -1,52 +1,168 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:background="@color/screen_bg" android:padding="20dp">
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/screen_bg">
 
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="FindIt" android:textColor="@color/navy" android:textSize="30sp" android:textStyle="bold"/>
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="Lost something? Find it here." android:textColor="@color/text_secondary"
-        android:textSize="14sp" android:layout_marginBottom="18dp"/>
+    <!-- Top Hero Blue Header Banner -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_header_gradient"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="36dp"
+        android:paddingBottom="24dp">
 
-    <com.google.android.material.textfield.TextInputLayout
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        app:boxBackgroundMode="outline" app:hintEnabled="true" android:hint="Search items">
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/searchInput" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:singleLine="true"
-            android:inputType="text"/>
-    </com.google.android.material.textfield.TextInputLayout>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="FindIt"
+            android:textColor="#FFFFFF"
+            android:textSize="28sp"
+            android:textStyle="bold"/>
 
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="14dp"
-        android:layout_marginBottom="12dp">
-        <com.google.android.material.button.MaterialButton android:id="@+id/filterAll"
-            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-            android:text="All" android:textAllCaps="false"/>
-        <com.google.android.material.button.MaterialButton android:id="@+id/filterLost"
-            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-            android:text="Lost" android:textAllCaps="false" android:layout_marginStart="6dp"/>
-        <com.google.android.material.button.MaterialButton android:id="@+id/filterFound"
-            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-            android:text="Found" android:textAllCaps="false" android:layout_marginStart="6dp"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Discover lost &amp; found items on campus"
+            android:textColor="#DBEAFE"
+            android:textSize="14sp"
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Search Bar -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:boxBackgroundMode="none"
+            app:hintEnabled="false">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/searchInput"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_chip_unselected"
+                android:backgroundTint="#FFFFFF"
+                android:hint="🔍  Search by title, location or description..."
+                android:textColorHint="@color/text_muted"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:paddingHorizontal="16dp"
+                android:singleLine="true"
+                android:inputType="text"/>
+        </com.google.android.material.textfield.TextInputLayout>
     </LinearLayout>
 
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="Recent posts" android:textSize="18sp" android:textStyle="bold"
-        android:textColor="@color/navy" android:layout_marginBottom="8dp"/>
-    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/itemsRecyclerView" android:layout_width="match_parent"
-            android:layout_height="match_parent" android:clipToPadding="false"
-            android:paddingBottom="8dp"/>
-        <TextView android:id="@+id/emptyText" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:layout_gravity="center"
-            android:gravity="center" android:text="No items found. Add the first post!"
-            android:textColor="@color/text_secondary" android:textSize="15sp" android:visibility="gone"/>
-    </FrameLayout>
-    <com.google.android.material.button.MaterialButton android:id="@+id/addItemButton"
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="+  Report an item" android:textAllCaps="false"/>
+    <!-- Main Content Container -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="16dp">
+
+        <!-- Category Filter Chips -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="14dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/filterAll"
+                style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_weight="1"
+                android:text="All Posts"
+                android:textAllCaps="false"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="@color/primary_blue"
+                app:cornerRadius="21dp"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/filterLost"
+                style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="Lost"
+                android:textAllCaps="false"
+                android:textSize="13sp"
+                android:textColor="@color/chip_unselected_text"
+                android:backgroundTint="@color/chip_unselected_bg"
+                app:cornerRadius="21dp"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/filterFound"
+                style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="Found"
+                android:textAllCaps="false"
+                android:textSize="13sp"
+                android:textColor="@color/chip_unselected_text"
+                android:backgroundTint="@color/chip_unselected_bg"
+                app:cornerRadius="21dp"/>
+        </LinearLayout>
+
+        <!-- Section Title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Recent Feed"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            android:layout_marginBottom="10dp"/>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/itemsRecyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingBottom="12dp"/>
+
+            <TextView
+                android:id="@+id/emptyText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:text="No items found.\nTap below to report a lost or found item!"
+                android:textColor="@color/text_secondary"
+                android:textSize="15sp"
+                android:lineSpacingExtra="4dp"
+                android:visibility="gone"/>
+        </FrameLayout>
+
+        <!-- Primary Action Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/addItemButton"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="+  Report an Item"
+            android:textAllCaps="false"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="@color/primary_blue"
+            app:cornerRadius="26dp"
+            android:layout_marginBottom="16dp"
+            app:elevation="4dp"/>
+    </LinearLayout>
 </LinearLayout>

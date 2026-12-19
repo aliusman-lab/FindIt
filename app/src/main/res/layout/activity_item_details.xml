@@ -1,49 +1,224 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
     android:background="@color/screen_bg">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="vertical" android:padding="20dp">
-        <com.google.android.material.button.MaterialButton android:id="@+id/detailsBackButton"
-            style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="wrap_content"
-            android:layout_height="wrap_content" android:text="← Back" android:textAllCaps="false"/>
-        <ImageView android:id="@+id/detailsImage" android:layout_width="match_parent"
-            android:layout_height="230dp" android:scaleType="centerCrop"
-            android:src="@drawable/image_placeholder" android:contentDescription="Item photo"/>
-        <TextView android:id="@+id/detailsType" android:layout_width="wrap_content"
-            android:layout_height="wrap_content" android:text="LOST" android:textColor="@color/accent"
-            android:textStyle="bold" android:layout_marginTop="16dp"/>
-        <TextView android:id="@+id/detailsTitle" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:text="Item title" android:textSize="26sp"
-            android:textStyle="bold" android:textColor="@color/navy" android:layout_marginTop="5dp"/>
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Description" android:textStyle="bold" android:textColor="@color/navy"
-            android:textSize="16sp" android:layout_marginTop="20dp"/>
-        <TextView android:id="@+id/detailsDescription" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:text="Description here"
-            android:textColor="@color/text_secondary" android:layout_marginTop="5dp"/>
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Location" android:textStyle="bold" android:textColor="@color/navy"
-            android:layout_marginTop="16dp"/>
-        <TextView android:id="@+id/detailsLocation" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:text="Campus"/>
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Date" android:textStyle="bold" android:textColor="@color/navy"
-            android:layout_marginTop="12dp"/>
-        <TextView android:id="@+id/detailsDate" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:text="Date"/>
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Contact" android:textStyle="bold" android:textColor="@color/navy"
-            android:layout_marginTop="12dp"/>
-        <TextView android:id="@+id/detailsContact" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:text="Contact"/>
-        <com.google.android.material.button.MaterialButton android:id="@+id/contactButton"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="Contact owner" android:textAllCaps="false" android:layout_marginTop="20dp"/>
-        <com.google.android.material.button.MaterialButton android:id="@+id/resolveButton"
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Top Header Navigation -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/detailsBackButton"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="← Back"
+            android:textColor="@color/primary_blue"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textAllCaps="false"/>
+
+        <!-- Hero Image Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="240dp"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="2dp"
+            app:strokeColor="@color/card_stroke"
+            app:strokeWidth="1dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp">
+
+            <ImageView
+                android:id="@+id/detailsImage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/image_placeholder"
+                android:contentDescription="Item photo"/>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Status Badges -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:id="@+id/detailsType"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_badge_lost"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="5dp"
+                android:text="LOST"
+                android:textColor="@color/lost_orange"
+                android:textSize="12sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:id="@+id/detailsResolvedBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_badge_resolved"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="5dp"
+                android:text="RESOLVED"
+                android:textColor="@color/success_green"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:visibility="gone"/>
+        </LinearLayout>
+
+        <!-- Item Title -->
+        <TextView
+            android:id="@+id/detailsTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Item Title"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            android:layout_marginBottom="18dp"/>
+
+        <!-- Details Card Container -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="1dp"
+            app:cardBackgroundColor="@color/card_bg"
+            app:strokeColor="@color/card_stroke"
+            app:strokeWidth="1dp"
+            android:layout_marginBottom="20dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <!-- Description -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Description"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_secondary"/>
+
+                <TextView
+                    android:id="@+id/detailsDescription"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="No description provided."
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp"
+                    android:lineSpacingExtra="3dp"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="16dp"/>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/card_stroke"
+                    android:layout_marginBottom="16dp"/>
+
+                <!-- Location -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="📍 Location"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_secondary"/>
+
+                <TextView
+                    android:id="@+id/detailsLocation"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Campus Main Hall"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginBottom="14dp"/>
+
+                <!-- Date -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="📅 Date Reported"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_secondary"/>
+
+                <TextView
+                    android:id="@+id/detailsDate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="19 Dec 2026"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginBottom="14dp"/>
+
+                <!-- Contact -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="📞 Contact"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_secondary"/>
+
+                <TextView
+                    android:id="@+id/detailsContact"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="+1 555-0192"
+                    android:textColor="@color/primary_blue"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="2dp"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Action Buttons -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/contactButton"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="📞  Contact Owner"
+            android:textAllCaps="false"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="@color/primary_blue"
+            app:cornerRadius="26dp"
+            android:layout_marginBottom="10dp"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/resolveButton"
             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="Mark as resolved" android:textAllCaps="false" android:layout_marginTop="8dp"/>
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="Mark as Resolved"
+            android:textAllCaps="false"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/success_green"
+            app:strokeColor="@color/success_green"
+            app:cornerRadius="25dp"
+            android:layout_marginBottom="16dp"/>
     </LinearLayout>
 </ScrollView>

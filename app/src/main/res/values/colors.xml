@@ -1,8 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="navy">#14243A</color>
-    <color name="accent">#E3A008</color>
-    <color name="screen_bg">#F7F8FA</color>
-    <color name="text_secondary">#687386</color>
-    <color name="card_stroke">#E5E9EF</color>
+    <!-- Dribbble Palette -->
+    <color name="primary_blue">#3B82F6</color>
+    <color name="primary_blue_dark">#1D4ED8</color>
+    <color name="primary_blue_light">#DBEAFE</color>
+
+    <color name="accent_amber">#F59E0B</color>
+    <color name="accent_red">#EF4444</color>
+    <color name="success_green">#10B981</color>
+    <color name="success_green_light">#D1FAE5</color>
+    <color name="lost_orange">#F97316</color>
+    <color name="lost_orange_light">#FFEDD5</color>
+
+    <color name="screen_bg">#F8FAFC</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="card_stroke">#E2E8F0</color>
+
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="text_muted">#94A3B8</color>
+
+    <color name="chip_unselected_bg">#F1F5F9</color>
+    <color name="chip_unselected_text">#475569</color>
+
+    <!-- Legacy compatibility aliases -->
+    <color name="navy">#0F172A</color>
+    <color name="accent">#3B82F6</color>
 </resources>
