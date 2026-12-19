@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:background="@color/screen_bg">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+        <com.google.android.material.button.MaterialButton android:id="@+id/backButton"
+            style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="← Back" android:textAllCaps="false"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Report an item" android:textColor="@color/navy" android:textSize="26sp"
+            android:textStyle="bold" android:layout_marginBottom="16dp"/>
+        <ImageView android:id="@+id/imagePreview" android:layout_width="match_parent"
+            android:layout_height="170dp" android:scaleType="centerCrop"
+            android:src="@drawable/image_placeholder" android:contentDescription="Selected item image"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/chooseImageButton"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Choose photo from gallery" android:textAllCaps="false"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_marginBottom="12dp"/>
+
+        <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="Item title">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/titleInput"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="textCapSentences"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="Post type" android:layout_marginTop="10dp">
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView android:id="@+id/typeInput"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="none"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="Description" android:layout_marginTop="10dp">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/descriptionInput"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:minLines="3" android:gravity="top" android:inputType="textCapSentences|textMultiLine"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="Location" android:layout_marginTop="10dp">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/locationInput"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="textCapSentences"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="Date (e.g. 19 Dec 2026)" android:layout_marginTop="10dp">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/dateInput"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="text"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="Contact phone number" android:layout_marginTop="10dp">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/contactInput"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="phone"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton android:id="@+id/saveItemButton"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Publish item" android:textAllCaps="false" android:layout_marginTop="18dp"/>
+    </LinearLayout>
+</ScrollView>

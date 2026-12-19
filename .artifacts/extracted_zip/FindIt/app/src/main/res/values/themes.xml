@@ -1,0 +1,11 @@
+<resources>
+    <style name="Theme.FindIt" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/navy</item>
+        <item name="colorPrimaryVariant">@color/navy</item>
+        <item name="colorSecondary">@color/accent</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:statusBarColor">@color/navy</item>
+        <item name="android:navigationBarColor">@color/screen_bg</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>
