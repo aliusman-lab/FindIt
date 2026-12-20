@@ -80,52 +80,80 @@
             android:paddingHorizontal="16dp"
             android:paddingTop="12dp">
 
-            <!-- Category Filter & Sort Row with Spacing -->
+            <!-- Clean side-by-side white dropdown buttons -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:baselineAligned="false"
                 android:layout_marginBottom="12dp">
 
-                <com.google.android.material.textfield.TextInputLayout
+                <!-- Category Button -->
+                <LinearLayout
+                    android:id="@+id/categoryFilterBtn"
                     android:layout_width="0dp"
-                    android:layout_height="52dp"
+                    android:layout_height="46dp"
                     android:layout_weight="1"
                     android:layout_marginEnd="6dp"
-                    app:boxBackgroundMode="outline"
-                    app:boxCornerRadiusTopStart="12dp"
-                    app:boxCornerRadiusTopEnd="12dp"
-                    app:boxCornerRadiusBottomStart="12dp"
-                    app:boxCornerRadiusBottomEnd="12dp"
-                    android:hint="Category">
-                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
-                        android:id="@+id/categoryFilterDropdown"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:textSize="13sp"
-                        android:textColor="@color/text_primary"
-                        android:inputType="none"/>
-                </com.google.android.material.textfield.TextInputLayout>
+                    android:background="@drawable/bg_dropdown_button"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="14dp"
+                    android:clickable="true"
+                    android:focusable="true">
 
-                <com.google.android.material.textfield.TextInputLayout
-                    android:layout_width="140dp"
-                    android:layout_height="52dp"
-                    android:layout_marginStart="6dp"
-                    app:boxBackgroundMode="outline"
-                    app:boxCornerRadiusTopStart="12dp"
-                    app:boxCornerRadiusTopEnd="12dp"
-                    app:boxCornerRadiusBottomStart="12dp"
-                    app:boxCornerRadiusBottomEnd="12dp"
-                    android:hint="Sort">
-                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
-                        android:id="@+id/sortDropdown"
-                        android:layout_width="match_parent"
+                    <TextView
+                        android:id="@+id/categoryFilterText"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:textSize="13sp"
+                        android:layout_weight="1"
+                        android:text="All Categories"
                         android:textColor="@color/text_primary"
-                        android:inputType="none"/>
-                </com.google.android.material.textfield.TextInputLayout>
+                        android:textSize="13sp"
+                        android:textStyle="normal"
+                        android:maxLines="1"
+                        android:ellipsize="end"/>
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:src="@drawable/ic_chevron_down"
+                        app:tint="@color/text_secondary"
+                        android:contentDescription="Dropdown chevron"/>
+                </LinearLayout>
+
+                <!-- Sort Button -->
+                <LinearLayout
+                    android:id="@+id/sortFilterBtn"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_dropdown_button"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="14dp"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <TextView
+                        android:id="@+id/sortFilterText"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Newest First"
+                        android:textColor="@color/text_primary"
+                        android:textSize="13sp"
+                        android:textStyle="normal"
+                        android:maxLines="1"
+                        android:ellipsize="end"/>
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:src="@drawable/ic_chevron_down"
+                        app:tint="@color/text_secondary"
+                        android:contentDescription="Dropdown chevron"/>
+                </LinearLayout>
             </LinearLayout>
 
             <!-- Status Filter Chips (All, Lost, Found) -->
@@ -198,7 +226,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:clipToPadding="false"
-                    android:paddingBottom="80dp"/>
+                    android:paddingBottom="88dp"/>
 
                 <TextView
                     android:id="@+id/emptyText"
@@ -215,12 +243,14 @@
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Bottom Navigation Bar matching screenshot design -->
+    <!-- Bottom Navigation Bar with elevated Floating Action Button -->
     <RelativeLayout
         android:id="@+id/bottomNavContainer"
         android:layout_width="match_parent"
         android:layout_height="72dp"
         android:layout_alignParentBottom="true"
+        android:clipChildren="false"
+        android:clipToPadding="false"
         android:background="#FFFFFF"
         android:elevation="16dp"
         android:paddingHorizontal="16dp">
@@ -305,14 +335,14 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Center Floating Blue Button with White + Icon -->
+        <!-- Center Floating Blue Button with White + Icon, raised so it's fully visible -->
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/addItemButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerHorizontal="true"
             android:layout_centerVertical="true"
-            android:layout_marginTop="-24dp"
+            android:layout_marginBottom="12dp"
             android:src="@drawable/ic_plus"
             app:tint="#FFFFFF"
             android:backgroundTint="@color/primary_blue"

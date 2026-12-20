@@ -1,5 +1,6 @@
 package com.alilab.findit;
 
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
@@ -13,7 +14,6 @@ import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.button.MaterialButton;
-import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 import com.alilab.findit.adapter.ItemAdapter;
 import com.alilab.findit.data.DatabaseHelper;
 
@@ -23,10 +23,17 @@ public class MainActivity extends AppCompatActivity {
     private EditText searchInput;
     private TextView emptyText;
     private MaterialButton filterAllButton, filterLostButton, filterFoundButton;
-    private MaterialAutoCompleteTextView categoryDropdown, sortDropdown;
+    private TextView categoryFilterText, sortFilterText;
     private String currentFilter = "All";
     private String currentCategory = "All Categories";
     private String currentSort = "Newest First";
+
+    private final String[] categories = new String[]{
+            "All Categories", "Electronics", "Books", "Accessories", "Documents", "Bags", "Others"
+    };
+    private final String[] sortOptions = new String[]{
+            "Newest First", "Oldest First"
+    };
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -38,22 +45,11 @@ public class MainActivity extends AppCompatActivity {
         filterAllButton = findViewById(R.id.filterAll);
         filterLostButton = findViewById(R.id.filterLost);
         filterFoundButton = findViewById(R.id.filterFound);
-        categoryDropdown = findViewById(R.id.categoryFilterDropdown);
-        sortDropdown = findViewById(R.id.sortDropdown);
+        categoryFilterText = findViewById(R.id.categoryFilterText);
+        sortFilterText = findViewById(R.id.sortFilterText);
 
-        categoryDropdown.setSimpleItems(new String[]{"All Categories", "Electronics", "Books", "Accessories", "Documents", "Bags", "Others"});
-        categoryDropdown.setText("All Categories", false);
-        categoryDropdown.setOnItemClickListener((parent, view, position, id) -> {
-            currentCategory = parent.getItemAtPosition(position).toString();
-            loadItems();
-        });
-
-        sortDropdown.setSimpleItems(new String[]{"Newest First", "Oldest First"});
-        sortDropdown.setText("Newest First", false);
-        sortDropdown.setOnItemClickListener((parent, view, position, id) -> {
-            currentSort = parent.getItemAtPosition(position).toString();
-            loadItems();
-        });
+        findViewById(R.id.categoryFilterBtn).setOnClickListener(v -> showCategoryDialog());
+        findViewById(R.id.sortFilterBtn).setOnClickListener(v -> showSortDialog());
 
         findViewById(R.id.navFavTab).setOnClickListener(v ->
                 startActivity(new Intent(this, FavoritesActivity.class)));
@@ -91,6 +87,28 @@ public class MainActivity extends AppCompatActivity {
         
         updateFilterUI();
         loadItems();
+    }
+
+    private void showCategoryDialog() {
+        new AlertDialog.Builder(this)
+                .setTitle("Select Category")
+                .setItems(categories, (dialog, which) -> {
+                    currentCategory = categories[which];
+                    categoryFilterText.setText(currentCategory);
+                    loadItems();
+                })
+                .show();
+    }
+
+    private void showSortDialog() {
+        new AlertDialog.Builder(this)
+                .setTitle("Sort Posts")
+                .setItems(sortOptions, (dialog, which) -> {
+                    currentSort = sortOptions[which];
+                    sortFilterText.setText(currentSort);
+                    loadItems();
+                })
+                .show();
     }
 
     private void setFilter(String filter) {

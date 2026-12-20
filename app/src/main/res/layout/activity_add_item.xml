@@ -4,7 +4,9 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="@color/screen_bg">
+    android:background="@color/screen_bg"
+    android:descendantFocusability="beforeDescendants"
+    android:focusableInTouchMode="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -21,7 +23,10 @@
             android:textColor="@color/primary_blue"
             android:textSize="15sp"
             android:textStyle="bold"
-            android:textAllCaps="false"/>
+            android:textAllCaps="false"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:layout_marginStart="-12dp"/>
 
         <TextView
             android:id="@+id/screenTitleText"
@@ -44,13 +49,39 @@
             app:strokeWidth="1dp"
             android:layout_marginBottom="12dp">
 
-            <ImageView
-                android:id="@+id/imagePreview"
+            <RelativeLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:scaleType="centerCrop"
-                android:src="@drawable/image_placeholder"
-                android:contentDescription="Selected item image"/>
+                android:layout_height="match_parent">
+
+                <ImageView
+                    android:id="@+id/imagePreview"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/image_placeholder"
+                    android:contentDescription="Selected item image"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:gravity="center"
+                    android:orientation="vertical">
+                    <ImageView
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:src="@android:drawable/ic_menu_gallery"
+                        app:tint="@color/text_secondary"
+                        android:contentDescription="Gallery icon"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="No image selected"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp"
+                        android:layout_marginTop="6dp"/>
+                </LinearLayout>
+            </RelativeLayout>
         </com.google.android.material.card.MaterialCardView>
 
         <!-- Gallery & Camera buttons side by side -->
@@ -87,12 +118,14 @@
                 android:textAllCaps="false"/>
         </LinearLayout>
 
-        <!-- Input Fields with clear visible background and text -->
+        <!-- Item Title Input -->
         <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:boxBackgroundMode="outline"
             app:boxBackgroundColor="@color/card_bg"
+            app:boxStrokeColor="@color/primary_blue"
+            app:hintTextColor="@color/text_secondary"
             app:boxCornerRadiusTopStart="12dp"
             app:boxCornerRadiusTopEnd="12dp"
             app:boxCornerRadiusBottomStart="12dp"
@@ -103,33 +136,44 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_muted"
+                android:hint="e.g. Lost Wallet, Keys, Phone"
+                android:textSize="15sp"
                 android:inputType="textCapSentences"/>
         </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- Post Type Dropdown with Exposed Chevron Arrow -->
         <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:boxBackgroundMode="outline"
             app:boxBackgroundColor="@color/card_bg"
+            app:boxStrokeColor="@color/primary_blue"
+            app:hintTextColor="@color/text_secondary"
             app:boxCornerRadiusTopStart="12dp"
             app:boxCornerRadiusTopEnd="12dp"
             app:boxCornerRadiusBottomStart="12dp"
             app:boxCornerRadiusBottomEnd="12dp"
-            android:hint="Post Type (Lost / Found)"
+            android:hint="Post Type"
             android:layout_marginTop="12dp">
             <com.google.android.material.textfield.MaterialAutoCompleteTextView
                 android:id="@+id/typeInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_muted"
+                android:textSize="15sp"
                 android:inputType="none"/>
         </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- Category Dropdown with Exposed Chevron Arrow -->
         <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:boxBackgroundMode="outline"
             app:boxBackgroundColor="@color/card_bg"
+            app:boxStrokeColor="@color/primary_blue"
+            app:hintTextColor="@color/text_secondary"
             app:boxCornerRadiusTopStart="12dp"
             app:boxCornerRadiusTopEnd="12dp"
             app:boxCornerRadiusBottomStart="12dp"
@@ -141,14 +185,19 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_muted"
+                android:textSize="15sp"
                 android:inputType="none"/>
         </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- Description Input -->
         <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:boxBackgroundMode="outline"
             app:boxBackgroundColor="@color/card_bg"
+            app:boxStrokeColor="@color/primary_blue"
+            app:hintTextColor="@color/text_secondary"
             app:boxCornerRadiusTopStart="12dp"
             app:boxCornerRadiusTopEnd="12dp"
             app:boxCornerRadiusBottomStart="12dp"
@@ -160,54 +209,75 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_muted"
+                android:hint="Enter item details, color, markings, etc."
+                android:textSize="15sp"
                 android:minLines="3"
                 android:gravity="top"
                 android:inputType="textCapSentences|textMultiLine"/>
         </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- Location Input with Pin Icon -->
         <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:boxBackgroundMode="outline"
             app:boxBackgroundColor="@color/card_bg"
+            app:boxStrokeColor="@color/primary_blue"
+            app:hintTextColor="@color/text_secondary"
             app:boxCornerRadiusTopStart="12dp"
             app:boxCornerRadiusTopEnd="12dp"
             app:boxCornerRadiusBottomStart="12dp"
             app:boxCornerRadiusBottomEnd="12dp"
-            android:hint="Location (e.g. Student Center)"
-            android:layout_marginTop="12dp">
+            android:hint="Location"
+            android:layout_marginTop="12dp"
+            app:endIconMode="custom"
+            app:endIconDrawable="@android:drawable/ic_menu_myplaces">
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/locationInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_muted"
+                android:hint="e.g. KCSIT Pakistan, Cafeteria, Room 4"
+                android:textSize="15sp"
                 android:inputType="textCapSentences"/>
         </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- Date Input with Calendar Icon -->
         <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:boxBackgroundMode="outline"
             app:boxBackgroundColor="@color/card_bg"
+            app:boxStrokeColor="@color/primary_blue"
+            app:hintTextColor="@color/text_secondary"
             app:boxCornerRadiusTopStart="12dp"
             app:boxCornerRadiusTopEnd="12dp"
             app:boxCornerRadiusBottomStart="12dp"
             app:boxCornerRadiusBottomEnd="12dp"
             android:hint="Date"
-            android:layout_marginTop="12dp">
+            android:layout_marginTop="12dp"
+            app:endIconMode="custom"
+            app:endIconDrawable="@android:drawable/ic_menu_today">
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/dateInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_muted"
+                android:textSize="15sp"
                 android:inputType="text"/>
         </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- Contact Phone Number Input -->
         <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:boxBackgroundMode="outline"
             app:boxBackgroundColor="@color/card_bg"
+            app:boxStrokeColor="@color/primary_blue"
+            app:hintTextColor="@color/text_secondary"
             app:boxCornerRadiusTopStart="12dp"
             app:boxCornerRadiusTopEnd="12dp"
             app:boxCornerRadiusBottomStart="12dp"
@@ -219,6 +289,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_muted"
+                android:textSize="15sp"
                 android:inputType="phone"/>
         </com.google.android.material.textfield.TextInputLayout>
 
